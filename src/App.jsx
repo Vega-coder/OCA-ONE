@@ -12,6 +12,7 @@ import SgSst from './components/SgSst';
 import LiberacionLotes from './components/LiberacionLotes';
 import RecepcionMateriasPrimas from './components/RecepcionMateriasPrimas';
 import LogisticaDespachos from './components/LogisticaDespachos';
+import ModuloConsulta from './components/ModuloConsulta';
 import Login from './components/Login';
 import { useAppEngine } from './hooks/useAppContext';
 import { ROLES_DEFINITIONS, isViewAllowedForRole } from './lib/permissions';
@@ -442,20 +443,9 @@ function App() {
                 <i className={`bi bi-chevron-down arrow-rotate ${isLogisticaModuloOpen ? 'rotated' : ''}`} style={{ fontSize: '12px' }}></i>
               </button>
               
-              {/* Nivel 2: Gestión Logística y Recepción de Materias Primas (Q-PD-13) */}
+              {/* Nivel 2: Recepción de Materias Primas (Q-PD-13) arriba y Gestión Logística abajo */}
               {isLogisticaModuloOpen && (
                 <ul className="sidebar-submenu">
-                  <li className="mb-1">
-                    <button 
-                      className={`nav-link-sub w-100 btn border-0 text-start d-flex align-items-center ${currentView === 'logistica-despachos' ? 'fw-bold active-sub' : ''}`}
-                      onClick={() => setCurrentView('logistica-despachos')}
-                    >
-                      <div className="icon-badge icon-badge-emerald me-2" style={{ width: '22px', height: '22px', fontSize: '11px' }}>
-                        <i className="bi bi-box-seam-fill"></i>
-                      </div>
-                      Pedidos, Registros e Insumos
-                    </button>
-                  </li>
                   <li className="mb-1">
                     <button 
                       className={`nav-link-sub w-100 btn border-0 text-start d-flex justify-content-between align-items-center ${currentView === 'recepcion-materias-primas' ? 'fw-bold' : ''}`}
@@ -490,6 +480,17 @@ function App() {
                         </li>
                       </ul>
                     )}
+                  </li>
+                  <li className="mb-1">
+                    <button 
+                      className={`nav-link-sub w-100 btn border-0 text-start d-flex align-items-center ${currentView === 'logistica-despachos' ? 'fw-bold active-sub' : ''}`}
+                      onClick={() => setCurrentView('logistica-despachos')}
+                    >
+                      <div className="icon-badge icon-badge-emerald me-2" style={{ width: '22px', height: '22px', fontSize: '11px' }}>
+                        <i className="bi bi-box-seam-fill"></i>
+                      </div>
+                      Pedidos, Registros e Insumos
+                    </button>
                   </li>
                 </ul>
               )}
@@ -881,13 +882,7 @@ function App() {
             />
           )}
           {currentView === 'modulo-consulta' && (
-            <div className="OCA-card p-5 text-center">
-              <div className="icon-badge icon-badge-amber mx-auto mb-3" style={{ width: '56px', height: '56px', fontSize: '24px' }}>
-                <i className="bi bi-search"></i>
-              </div>
-              <h2 className="h4 font-heading fw-bold mb-2">Módulo de Consulta</h2>
-              <p className="text-muted mb-0">Este módulo está listo y pendiente de contenido.</p>
-            </div>
+            <ModuloConsulta tenantId={activeTenant.id} />
           )}
           {currentView === 'dashboard' && (
             <Dashboard 
