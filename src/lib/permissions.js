@@ -16,7 +16,7 @@ export const ROLES_DEFINITIONS = [
     canDownloadFormats: true,
     canViewFichasTecnicas: true,
     canViewMSDS: true,
-    allowedViews: ['procedimientos', 'mantenimiento', 'sg-sst', 'liberacion-lotes', 'recepcion-materias-primas', 'produccion-modulo', 'logistica-modulo', 'modulo-consulta', 'dashboard', 'saneamiento', 'variables', 'capa', 'trazabilidad', 'alergenos-recall', 'capacitaciones'],
+    allowedViews: ['procedimientos', 'mantenimiento', 'sg-sst', 'liberacion-lotes', 'recepcion-materias-primas', 'produccion-modulo', 'logistica-modulo', 'logistica-despachos', 'modulo-consulta', 'dashboard', 'saneamiento', 'variables', 'capa', 'trazabilidad', 'alergenos-recall', 'capacitaciones'],
     writeAccessModules: ['*']
   },
   {
@@ -32,7 +32,7 @@ export const ROLES_DEFINITIONS = [
     canDownloadFormats: true,
     canViewFichasTecnicas: true,
     canViewMSDS: true,
-    allowedViews: ['procedimientos', 'mantenimiento', 'sg-sst', 'liberacion-lotes', 'recepcion-materias-primas', 'produccion-modulo', 'logistica-modulo', 'modulo-consulta', 'dashboard', 'saneamiento', 'variables', 'capa', 'trazabilidad', 'alergenos-recall', 'capacitaciones'],
+    allowedViews: ['procedimientos', 'mantenimiento', 'sg-sst', 'liberacion-lotes', 'recepcion-materias-primas', 'produccion-modulo', 'logistica-modulo', 'logistica-despachos', 'modulo-consulta', 'dashboard', 'saneamiento', 'variables', 'capa', 'trazabilidad', 'alergenos-recall', 'capacitaciones'],
     writeAccessModules: ['procedimientos', 'saneamiento', 'capa', 'alergenos-recall', 'variables', 'capacitaciones']
   },
   {
@@ -48,7 +48,7 @@ export const ROLES_DEFINITIONS = [
     canDownloadFormats: true,
     canViewFichasTecnicas: true,
     canViewMSDS: false,
-    allowedViews: ['procedimientos', 'mantenimiento', 'sg-sst', 'liberacion-lotes', 'recepcion-materias-primas', 'produccion-modulo', 'logistica-modulo', 'modulo-consulta', 'variables', 'trazabilidad', 'dashboard'],
+    allowedViews: ['procedimientos', 'mantenimiento', 'sg-sst', 'liberacion-lotes', 'recepcion-materias-primas', 'produccion-modulo', 'logistica-modulo', 'logistica-despachos', 'modulo-consulta', 'variables', 'trazabilidad', 'dashboard'],
     writeAccessModules: ['liberacion-lotes', 'produccion-modulo', 'variables', 'trazabilidad']
   },
   {
@@ -64,7 +64,7 @@ export const ROLES_DEFINITIONS = [
     canDownloadFormats: true,
     canViewFichasTecnicas: true,
     canViewMSDS: true,
-    allowedViews: ['procedimientos', 'mantenimiento', 'sg-sst', 'liberacion-lotes', 'recepcion-materias-primas', 'produccion-modulo', 'logistica-modulo', 'modulo-consulta', 'variables', 'capa', 'dashboard'],
+    allowedViews: ['procedimientos', 'mantenimiento', 'sg-sst', 'liberacion-lotes', 'recepcion-materias-primas', 'produccion-modulo', 'logistica-modulo', 'logistica-despachos', 'modulo-consulta', 'variables', 'capa', 'dashboard'],
     writeAccessModules: ['mantenimiento']
   },
   {
@@ -80,8 +80,8 @@ export const ROLES_DEFINITIONS = [
     canDownloadFormats: true,
     canViewFichasTecnicas: true,
     canViewMSDS: false,
-    allowedViews: ['procedimientos', 'mantenimiento', 'sg-sst', 'liberacion-lotes', 'recepcion-materias-primas', 'produccion-modulo', 'logistica-modulo', 'modulo-consulta', 'trazabilidad', 'alergenos-recall', 'dashboard'],
-    writeAccessModules: ['recepcion-materias-primas', 'logistica-modulo', 'trazabilidad']
+    allowedViews: ['procedimientos', 'mantenimiento', 'sg-sst', 'liberacion-lotes', 'recepcion-materias-primas', 'produccion-modulo', 'logistica-modulo', 'logistica-despachos', 'modulo-consulta', 'trazabilidad', 'alergenos-recall', 'dashboard'],
+    writeAccessModules: ['recepcion-materias-primas', 'logistica-modulo', 'logistica-despachos', 'trazabilidad']
   },
   {
     id: 'sg-sst',
@@ -96,7 +96,7 @@ export const ROLES_DEFINITIONS = [
     canDownloadFormats: true,
     canViewFichasTecnicas: true,
     canViewMSDS: true,
-    allowedViews: ['procedimientos', 'mantenimiento', 'sg-sst', 'liberacion-lotes', 'recepcion-materias-primas', 'produccion-modulo', 'logistica-modulo', 'modulo-consulta', 'capacitaciones', 'dashboard'],
+    allowedViews: ['procedimientos', 'mantenimiento', 'sg-sst', 'liberacion-lotes', 'recepcion-materias-primas', 'produccion-modulo', 'logistica-modulo', 'logistica-despachos', 'modulo-consulta', 'capacitaciones', 'dashboard'],
     writeAccessModules: ['sg-sst', 'capacitaciones']
   },
   {
@@ -112,7 +112,7 @@ export const ROLES_DEFINITIONS = [
     canDownloadFormats: true,
     canViewFichasTecnicas: false,
     canViewMSDS: false,
-    allowedViews: ['procedimientos', 'mantenimiento', 'sg-sst', 'liberacion-lotes', 'recepcion-materias-primas', 'produccion-modulo', 'logistica-modulo', 'modulo-consulta', 'variables', 'saneamiento', 'trazabilidad'],
+    allowedViews: ['procedimientos', 'mantenimiento', 'sg-sst', 'liberacion-lotes', 'recepcion-materias-primas', 'produccion-modulo', 'logistica-modulo', 'logistica-despachos', 'modulo-consulta', 'variables', 'saneamiento', 'trazabilidad'],
     writeAccessModules: ['variables', 'saneamiento']
   }
 ];

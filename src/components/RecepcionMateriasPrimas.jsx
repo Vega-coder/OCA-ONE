@@ -4,7 +4,7 @@ import { RECEPCION_MATERIAS_PRIMAS_TEXT, RECEPCION_MATERIAS_PRIMAS_TABLES } from
 
 export default function RecepcionMateriasPrimas({ tenantId = 'tenant-opt-01', userRole = 'super-admin', carpetaActiva, setCarpetaActiva }) {
   const [mostrarTextoCompleto, setMostrarTextoCompleto] = useState(false);
-  const [seccionActiva, setSeccionActiva] = useState('fisicoquimico');
+  const [mostrarBitacora, setMostrarBitacora] = useState(false);
   const [mostrarFormularioRecepcion, setMostrarFormularioRecepcion] = useState(false);
   const [alertaExito, setAlertaExito] = useState(false);
 
@@ -53,16 +53,8 @@ export default function RecepcionMateriasPrimas({ tenantId = 'tenant-opt-01', us
 
   // Sincronización desde el menú del Sidebar
   useEffect(() => {
-    if (!carpetaActiva) return;
-    const mapaSecciones = {
-      'Objetivo y Responsabilidades': 'objetivo',
-      'Parámetros Fisicoquímicos': 'fisicoquimico',
-      'Criterios Microbiológicos': 'microbiologico',
-      'Recepción de Empaques': 'empaques',
-      'Formato Plataforma Q-FR-25': 'plataforma'
-    };
-    if (mapaSecciones[carpetaActiva]) {
-      setSeccionActiva(mapaSecciones[carpetaActiva]);
+    if (carpetaActiva === 'Formato Plataforma Q-FR-25') {
+      setMostrarBitacora(true);
     }
   }, [carpetaActiva]);
 
@@ -247,173 +239,6 @@ export default function RecepcionMateriasPrimas({ tenantId = 'tenant-opt-01', us
         </div>
       </div>
 
-      {/* Navegación por Secciones */}
-      <div className="d-flex flex-wrap gap-2 mb-4">
-        {[
-          { id: 'objetivo', label: '1. Objetivo y Responsabilidades', icon: 'bi-bullseye' },
-          { id: 'fisicoquimico', label: '2. Parámetros Fisicoquímicos Leche', icon: 'bi-droplet-half' },
-          { id: 'microbiologico', label: '3. Criterios Microbiológicos y Muestreo', icon: 'bi-bug-fill' },
-          { id: 'empaques', label: '4. Recepción de Empaques e Insumos', icon: 'bi-box-seam' },
-          { id: 'plataforma', label: '5. Formato Plataforma (Q-FR-25)', icon: 'bi-journal-check' }
-        ].map(btn => (
-          <button
-            key={btn.id}
-            className={`btn btn-sm ${seccionActiva === btn.id ? 'btn-success text-white fw-bold shadow-sm' : 'btn-outline-secondary'}`}
-            onClick={() => setSeccionActiva(btn.id)}
-            style={{ borderRadius: '8px', fontSize: '12.5px' }}
-          >
-            <i className={`bi ${btn.icon} me-1`}></i> {btn.label}
-          </button>
-        ))}
-      </div>
-
-      {/* VISTA 1: OBJETIVO Y RESPONSABILIDADES */}
-      {seccionActiva === 'objetivo' && (
-        <div className="card gipa-card p-4 border-0 shadow-sm mb-4 fade-in-view">
-          <h4 className="fw-bold font-heading text-success mb-3 border-bottom pb-2">
-            <i className="bi bi-bookmark-check-fill me-2"></i>1. Objetivo, Alcance y Matriz de Responsabilidades
-          </h4>
-          <div className="row g-3 text-dark small mb-3">
-            <div className="col-12 col-md-6 border-end">
-              <h6 className="fw-bold text-dark"><i className="bi bi-target me-1 text-success"></i> 1. OBJETIVO:</h6>
-              <p style={{ textAlign: 'justify' }}>
-                Garantizar la conformidad de las materias primas e insumos que se compran y reciben mediante el muestreo y verificación de los requisitos de calidad estandarizados para su recepción.
-              </p>
-            </div>
-            <div className="col-12 col-md-6">
-              <h6 className="fw-bold text-dark"><i className="bi bi-compass me-1 text-success"></i> 2. ALCANCE:</h6>
-              <p style={{ textAlign: 'justify' }}>
-                Aplica desde la recepción de la leche cruda y materiales de empaque e insumos hasta el almacenamiento y despacho del producto terminado, regulado por el Decreto 3075/1997 y la Resolución 2674 de 2013.
-              </p>
-            </div>
-          </div>
-
-          <h6 className="fw-bold text-dark font-heading mb-2"><i className="bi bi-person-check-fill me-2 text-success"></i>Responsabilidades por Cargo:</h6>
-          <div className="row g-3">
-            {[
-              { r: '3.1. Aseguramiento de Calidad', d: 'Define todos los procedimientos operativos estandarizados, los documenta, implementa y les hace seguimiento.' },
-              { r: '3.2. Analista de Laboratorio / Jefe de Producción', d: 'Realizar y hacer cumplir todos los controles planificados para garantizar el cumplimiento de BPM.' },
-              { r: '3.3. Manipuladores de Alimentos', d: 'Cumplir con todos los lineamientos dados en los POES y direccionados por su superior.' }
-            ].map((resp, idx) => (
-              <div key={idx} className="col-12 col-md-4">
-                <div className="p-3 bg-light rounded-3 border h-100">
-                  <strong className="text-success d-block mb-1">{resp.r}:</strong>
-                  <span className="text-muted small">{resp.d}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* VISTA 2: PARÁMETROS FISICOQUÍMICOS LECHE CRUDA */}
-      {seccionActiva === 'fisicoquimico' && (
-        <div className="card gipa-card p-4 border-0 shadow-sm mb-4 fade-in-view">
-          <h4 className="fw-bold font-heading text-success mb-3 border-bottom pb-2">
-            <i className="bi bi-droplet-half me-2"></i>2. Especificaciones Fisicoquímicas de Leche Cruda
-          </h4>
-          <p className="text-muted small mb-3">
-            Valores estándar obligatorios de recepción en plataforma según Resolución 000017 de 2012 y Res. 2310 de 1986.
-          </p>
-
-          <div className="table-responsive mb-4">
-            <table className="table table-bordered align-middle small mb-0">
-              <thead className="table-dark text-center">
-                <tr>
-                  <th>Parámetro Tecnológico</th>
-                  <th>Valor Mínimo</th>
-                  <th>Valor Máximo</th>
-                  <th>Criterio de Tolerancia</th>
-                </tr>
-              </thead>
-              <tbody>
-                {[
-                  { p: 'Grasa (% m/v)', min: '3.00%', max: '-------', c: 'Rechazo si < 3.0%' },
-                  { p: 'Extracto Seco Total (EST % m/m)', min: '11.30%', max: '-------', c: 'Rechazo si < 11.30%' },
-                  { p: 'Extracto Seco Desengrasado (ESD % m/m)', min: '8.30%', max: '-------', c: 'Rechazo si < 8.30%' },
-                  { p: 'Acidez (% Ácido Láctico)', min: '0.13%', max: '0.17%', c: 'Rechazo inmediato si > 0.17%' },
-                  { p: 'Densidad a 15/15°C (g/ml)', min: '1.030', max: '1.033', c: 'Fuera de rango indica aguado o desnatado' },
-                  { p: 'Índice Crioscópico (°H)', min: '-0.550', max: '-0.530', c: 'Determinación de adición de agua' },
-                  { p: 'Estabilidad Proteica (Prueba Alcohol)', min: '75% v/v', max: 'Sin grumos', c: 'Coagulación indica acidez o inestabilidad' },
-                  { p: 'Antibióticos (Beta-lactámicos/Tetraciclinas)', min: 'Ausencia', max: 'Ausencia', c: 'Cero Tolerancia (Rechazo inmediato de ruta)' },
-                  { p: 'Neutralizantes (Soda Cáustica / Carbonatos)', min: 'Ausencia', max: 'Ausencia', c: 'Fraude / Rechazo' },
-                  { p: 'Conservantes (Peróxido de Hidrógeno)', min: 'Ausencia', max: 'Ausencia', c: 'Fraude / Rechazo' }
-                ].map((row, idx) => (
-                  <tr key={idx}>
-                    <td className="fw-bold text-dark">{row.p}</td>
-                    <td className="text-center fw-semibold">{row.min}</td>
-                    <td className="text-center">{row.max}</td>
-                    <td><span className="badge bg-secondary">{row.c}</span></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
-
-      {/* VISTA 3: CRITERIOS MICROBIOLÓGICOS Y MUESTREO */}
-      {seccionActiva === 'microbiologico' && (
-        <div className="card gipa-card p-4 border-0 shadow-sm mb-4 fade-in-view">
-          <h4 className="fw-bold font-heading text-success mb-3 border-bottom pb-2">
-            <i className="bi bi-bug-fill me-2"></i>3. Criterios Microbiológicos y Plan de Muestreo
-          </h4>
-
-          <div className="row g-3 mb-4">
-            <div className="col-12 col-md-6">
-              <h6 className="fw-bold text-dark font-heading mb-2">Límites Microbiológicos Permisibles:</h6>
-              <table className="table table-sm table-bordered align-middle small mb-0">
-                <thead className="table-light">
-                  <tr><th>Materia Prima / Insumo</th><th>Microorganismo</th><th>Límite Permisible</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td rowSpan="1" className="fw-bold bg-light">Leche Cruda</td><td>Recuento Mesófilos</td><td><span className="badge bg-warning text-dark">Máx. 700.000 UFC/ml</span></td></tr>
-                  <tr><td rowSpan="5" className="fw-bold bg-light">Empaques y Envases</td><td>Recuento Mesófilos</td><td>10 UFC/ml</td></tr>
-                  <tr><td>Coliformes Totales</td><td>&lt; 3 NMP/ml</td></tr>
-                  <tr><td>Coliformes Fecales</td><td>&lt; 3 NMP/ml</td></tr>
-                  <tr><td>Staphylococcus aureus (+)</td><td>&lt; 100 UFC/ml</td></tr>
-                  <tr><td>Mohos y Levaduras</td><td>&lt; 10 UFC/ml</td></tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div className="col-12 col-md-6">
-              <h6 className="fw-bold text-dark font-heading mb-2">Protocolo de Toma de Muestra (POES):</h6>
-              <ul className="text-dark small">
-                <li><strong>Agitación previa:</strong> Agitar el tanque o cantina durante 5 minutos para homogenizar la grasa antes del muestreo.</li>
-                <li><strong>Frascos estériles:</strong> Recipientes con cierre hermético etiquetados con fecha, hora, proveedor y volumen.</li>
-                <li><strong>Conservación:</strong> Mantener refrigerada la muestra entre 2°C y 4°C para envío al laboratorio externo contratado.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* VISTA 4: RECEPCIÓN DE EMPAQUES E INSUMOS */}
-      {seccionActiva === 'empaques' && (
-        <div className="card gipa-card p-4 border-0 shadow-sm mb-4 fade-in-view">
-          <h4 className="fw-bold font-heading text-success mb-3 border-bottom pb-2">
-            <i className="bi bi-box-seam me-2"></i>4. Recepción y Control de Materiales de Empaque
-          </h4>
-
-          <div className="row g-3">
-            {[
-              { t: 'Inspección Sanitaria del Vehículo', d: 'El vehículo transportador de empaques debe estar limpio, seco y libre de sustancias químicas u olores extraños.' },
-              { t: 'Certificados de Calidad e Inocuidad', d: 'Exigir certificado de aptitud para contacto directo con alimentos (Resolución 683/2012) por cada lote de bolsas.' },
-              { t: 'Verificación de Integridad del Sello', d: 'Comprobar resistencia mecánica del polietileno al vacío y ausencia de perforaciones o suciedad.' },
-              { t: 'Almacenamiento y Estibado', d: 'Almacenar en bodega sobre estibas plásticas, a 15cm del piso y separadas de paredes.' }
-            ].map((item, idx) => (
-              <div key={idx} className="col-12 col-md-6">
-                <div className="p-3 bg-light rounded-3 border h-100">
-                  <strong className="text-success d-block mb-1">{item.t}:</strong>
-                  <span className="text-muted small">{item.d}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
       {/* BLOQUE 2: Formatos Imprimibles y Registro Plataforma (Q-FR-25) */}
       <div className="card gipa-card p-4 border-0 shadow-sm mb-4 border-top border-5 border-success">
         <div className="d-flex justify-content-between align-items-center mb-3">
@@ -429,8 +254,8 @@ export default function RecepcionMateriasPrimas({ tenantId = 'tenant-opt-01', us
               <button 
                 className="btn btn-sm btn-success text-white d-flex align-items-center gap-2 fw-semibold"
                 onClick={() => {
-                  setSeccionActiva('plataforma');
-                  setMostrarFormularioRecepcion(true);
+                  setMostrarBitacora(true);
+                  setMostrarFormularioRecepcion(prev => !prev);
                 }}
               >
                 <i className="bi bi-plus-circle"></i> {mostrarFormularioRecepcion ? 'Cerrar Formulario' : '➕ Registrar Recepción de Leche (Q-FR-25)'}
@@ -453,15 +278,15 @@ export default function RecepcionMateriasPrimas({ tenantId = 'tenant-opt-01', us
           </div>
           <button 
             className="btn btn-sm btn-outline-success d-flex align-items-center gap-2"
-            onClick={() => setSeccionActiva('plataforma')}
+            onClick={() => setMostrarBitacora(prev => !prev)}
           >
-            <i className="bi bi-journal-check"></i> Ver Bitácora Plataforma Q-FR-25
+            <i className="bi bi-journal-check"></i> {mostrarBitacora ? 'Ocultar Bitácora Q-FR-25' : 'Ver Bitácora Plataforma Q-FR-25'}
           </button>
         </div>
       </div>
 
-      {/* VISTA 5: FORMATO PLATAFORMA Q-FR-25 */}
-      {seccionActiva === 'plataforma' && (
+      {/* Bitácora / Formato Plataforma Q-FR-25 */}
+      {mostrarBitacora && (
         <div className="card gipa-card p-4 border-0 shadow-sm mb-4 fade-in-view">
           <div className="d-flex justify-content-between align-items-center mb-3">
             <div>

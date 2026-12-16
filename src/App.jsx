@@ -11,6 +11,7 @@ import Mantenimiento from './components/Mantenimiento';
 import SgSst from './components/SgSst';
 import LiberacionLotes from './components/LiberacionLotes';
 import RecepcionMateriasPrimas from './components/RecepcionMateriasPrimas';
+import LogisticaDespachos from './components/LogisticaDespachos';
 import Login from './components/Login';
 import { useAppEngine } from './hooks/useAppContext';
 import { ROLES_DEFINITIONS, isViewAllowedForRole } from './lib/permissions';
@@ -422,14 +423,13 @@ function App() {
             </li>
           )}
 
-          {/* Módulo Logística, Abastecimiento y Despachos (Contiene Recepción de Materias Primas Q-PD-13) */}
+          {/* Módulo Logística, Abastecimiento y Despachos */}
           {isViewAllowedForRole('logistica-modulo', userRole, rolesList) && (
             <li className="nav-item mb-1">
               <button 
-                className={`nav-link text-start w-100 btn border-0 d-flex justify-content-between align-items-center ${currentView === 'recepcion-materias-primas' || isLogisticaModuloOpen ? 'active' : 'text-white'}`}
+                className={`nav-link text-start w-100 btn border-0 d-flex justify-content-between align-items-center ${currentView === 'logistica-despachos' || currentView === 'recepcion-materias-primas' || isLogisticaModuloOpen ? 'active' : 'text-white'}`}
                 onClick={() => {
-                  setCurrentView('recepcion-materias-primas');
-                  setActiveCategory('Recepción Primas (Q-PD-13)');
+                  setCurrentView('logistica-despachos');
                   setIsLogisticaModuloOpen(!isLogisticaModuloOpen);
                 }}
               >
@@ -442,9 +442,20 @@ function App() {
                 <i className={`bi bi-chevron-down arrow-rotate ${isLogisticaModuloOpen ? 'rotated' : ''}`} style={{ fontSize: '12px' }}></i>
               </button>
               
-              {/* Nivel 2: Recepción de Materias Primas (Q-PD-13) dentro de Logística */}
+              {/* Nivel 2: Gestión Logística y Recepción de Materias Primas (Q-PD-13) */}
               {isLogisticaModuloOpen && (
                 <ul className="sidebar-submenu">
+                  <li className="mb-1">
+                    <button 
+                      className={`nav-link-sub w-100 btn border-0 text-start d-flex align-items-center ${currentView === 'logistica-despachos' ? 'fw-bold active-sub' : ''}`}
+                      onClick={() => setCurrentView('logistica-despachos')}
+                    >
+                      <div className="icon-badge icon-badge-emerald me-2" style={{ width: '22px', height: '22px', fontSize: '11px' }}>
+                        <i className="bi bi-box-seam-fill"></i>
+                      </div>
+                      Pedidos, Registros e Insumos
+                    </button>
+                  </li>
                   <li className="mb-1">
                     <button 
                       className={`nav-link-sub w-100 btn border-0 text-start d-flex justify-content-between align-items-center ${currentView === 'recepcion-materias-primas' ? 'fw-bold' : ''}`}
@@ -642,6 +653,7 @@ function App() {
                 {currentView === 'mantenimiento' && 'Módulo de Mantenimiento Preventivo y Correctivo de Equipos'}
                 {currentView === 'sg-sst' && 'Módulo SG-SST - Identificación de Peligros y Control de Riesgos'}
                 {currentView === 'liberacion-lotes' && 'Módulo de Liberación de Productos Terminados (Q-PD-15)'}
+                {currentView === 'logistica-despachos' && 'Módulo de Logística, Pedidos y Despachos'}
                 {currentView === 'recepcion-materias-primas' && 'Módulo de Recepción de Materias Primas e Insumos (Q-PD-13)'}
                 {currentView === 'modulo-consulta' && 'Módulo de Consulta'}
                 {currentView === 'dashboard' && 'Dashboard de Calidad e Inocuidad'}
@@ -852,6 +864,12 @@ function App() {
               userRole={userRole} 
               carpetaActiva={activeCategory}
               setCarpetaActiva={setActiveCategory}
+            />
+          )}
+          {currentView === 'logistica-despachos' && (
+            <LogisticaDespachos
+              tenantId={activeTenant.id}
+              userRole={userRole}
             />
           )}
           {currentView === 'recepcion-materias-primas' && (
