@@ -485,6 +485,21 @@ function App() {
             </li>
           )}
 
+          {/* Módulo de Consulta */}
+          {isViewAllowedForRole('modulo-consulta', userRole, rolesList) && (
+            <li className="nav-item mb-1">
+              <button 
+                className={`nav-link text-start w-100 btn border-0 d-flex align-items-center ${currentView === 'modulo-consulta' ? 'active' : 'text-white'}`}
+                onClick={() => setCurrentView('modulo-consulta')}
+              >
+                <div className="icon-badge icon-badge-amber me-2" style={{ width: '28px', height: '28px', fontSize: '13px' }}>
+                  <i className="bi bi-search"></i>
+                </div>
+                Módulo de Consulta
+              </button>
+            </li>
+          )}
+
           {/* Módulo Dashboard */}
           {isViewAllowedForRole('dashboard', userRole, rolesList) && (
             <li className="mb-1">
@@ -628,6 +643,7 @@ function App() {
                 {currentView === 'sg-sst' && 'Módulo SG-SST - Identificación de Peligros y Control de Riesgos'}
                 {currentView === 'liberacion-lotes' && 'Módulo de Liberación de Productos Terminados (Q-PD-15)'}
                 {currentView === 'recepcion-materias-primas' && 'Módulo de Recepción de Materias Primas e Insumos (Q-PD-13)'}
+                {currentView === 'modulo-consulta' && 'Módulo de Consulta'}
                 {currentView === 'dashboard' && 'Dashboard de Calidad e Inocuidad'}
                 {currentView === 'saneamiento' && 'Plan de Saneamiento e Higiene'}
                 {currentView === 'variables' && 'Monitoreo de Variables Críticas (PCC)'}
@@ -845,6 +861,15 @@ function App() {
               carpetaActiva={activeCategory}
               setCarpetaActiva={setActiveCategory}
             />
+          )}
+          {currentView === 'modulo-consulta' && (
+            <div className="OCA-card p-5 text-center">
+              <div className="icon-badge icon-badge-amber mx-auto mb-3" style={{ width: '56px', height: '56px', fontSize: '24px' }}>
+                <i className="bi bi-search"></i>
+              </div>
+              <h2 className="h4 font-heading fw-bold mb-2">Módulo de Consulta</h2>
+              <p className="text-muted mb-0">Este módulo está listo y pendiente de contenido.</p>
+            </div>
           )}
           {currentView === 'dashboard' && (
             <Dashboard 
