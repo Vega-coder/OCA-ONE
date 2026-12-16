@@ -8,7 +8,9 @@ import {
 
 export default function ModuloConsulta({ tenantId = 'tenant-opt-01' }) {
   const insumosKey = `OCA-logistica-insumos-v1-${tenantId}`;
+  const movsInsumosKey = `OCA-logistica-insumos-movs-v1-${tenantId}`;
   const [insumos, setInsumos] = useState(() => loadFromStorage(insumosKey, INITIAL_INSUMOS));
+  const [movimientos, setMovimientos] = useState(() => loadFromStorage(movsInsumosKey, []));
   const [busqueda, setBusqueda] = useState('');
   const [categoriaFiltro, setCategoriaFiltro] = useState('Todas');
   const [soloBajoMinimo, setSoloBajoMinimo] = useState(false);
@@ -16,14 +18,18 @@ export default function ModuloConsulta({ tenantId = 'tenant-opt-01' }) {
   // Recargar insumos al cambiar de empresa/inquilino o cuando otra pestaña actualice localStorage
   useEffect(() => {
     setInsumos(loadFromStorage(insumosKey, INITIAL_INSUMOS));
+    setMovimientos(loadFromStorage(movsInsumosKey, []));
     const handleStorage = (e) => {
       if (e.key === insumosKey) {
         setInsumos(loadFromStorage(insumosKey, INITIAL_INSUMOS));
       }
+      if (e.key === movsInsumosKey) {
+        setMovimientos(loadFromStorage(movsInsumosKey, []));
+      }
     };
     window.addEventListener('storage', handleStorage);
     return () => window.removeEventListener('storage', handleStorage);
-  }, [insumosKey]);
+  }, [insumosKey, movsInsumosKey]);
 
   const insumosFiltrados = insumos.filter(item => {
     const matchCategoria = categoriaFiltro === 'Todas' || item.categoria === categoriaFiltro;
@@ -198,6 +204,45 @@ export default function ModuloConsulta({ tenantId = 'tenant-opt-01' }) {
           </table>
         </div>
       </div>
+
+      {/* Movimientos recientes de consumo / reposición */}
+      {movimientos.length > 0 && (
+        <div className="mt-4">
+          <h6 className="font-heading fw-bold mb-2">Últimos consumos y reposiciones registrados por Logística</h6>
+          <div className="OCA-card overflow-hidden">
+            <div className="table-responsive">
+              <table className="table table-sm align-middle mb-0 small">
+                <thead>
+                  <tr>
+                    <th className="ps-3">FECHA</th>
+                    <th>INSUMO</th>
+                    <th>MOVIMIENTO</th>
+                    <th>CANTIDAD</th>
+                    <th>EXISTENCIA FINAL</th>
+                    <th className="pe-3">MOTIVO</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {movimientos.slice(0, 15).map(m => (
+                    <tr key={m.id}>
+                      <td className="ps-3 text-muted">{new Date(m.fecha).toLocaleString('es-CO')}</td>
+                      <td className="fw-semibold">{m.insumoNombre}</td>
+                      <td>
+                        <span className={`badge ${m.tipo === 'entrada' ? 'bg-success' : 'bg-warning text-dark'}`}>
+                          {m.tipo === 'entrada' ? 'Ingreso (+)' : 'Descuento (-)'}
+                        </span>
+                      </td>
+                      <td>{m.tipo === 'entrada' ? '+' : '-'}{m.cantidad} {m.unidad}</td>
+                      <td className="fw-semibold">{m.existenciaResultante} {m.unidad}</td>
+                      <td className="pe-3 text-muted">{m.motivo}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

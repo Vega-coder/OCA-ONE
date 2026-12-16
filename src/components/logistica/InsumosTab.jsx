@@ -6,12 +6,16 @@ import {
   formatCurrencyCOP
 } from './logisticaConstants';
 
-export default function InsumosTab({ insumos, onSaveInsumo, onDeleteInsumo, canWrite }) {
+export default function InsumosTab({ insumos, onSaveInsumo, onDeleteInsumo, onAjustarExistencias, canWrite }) {
   const [busqueda, setBusqueda] = useState('');
   const [categoriaFiltro, setCategoriaFiltro] = useState('Todas');
   const [mostrarModal, setMostrarModal] = useState(false);
   const [form, setForm] = useState(EMPTY_INSUMO_FORM);
   const [errorValidacion, setErrorValidacion] = useState('');
+  const [ajusteItem, setAjusteItem] = useState(null);
+  const [ajusteTipo, setAjusteTipo] = useState('salida');
+  const [ajusteCantidad, setAjusteCantidad] = useState(1);
+  const [ajusteMotivo, setAjusteMotivo] = useState('');
 
   const insumosFiltrados = insumos.filter(item => {
     const matchCategoria = categoriaFiltro === 'Todas' || item.categoria === categoriaFiltro;
@@ -81,6 +85,22 @@ export default function InsumosTab({ insumos, onSaveInsumo, onDeleteInsumo, canW
       nombre: form.nombre.trim()
     });
     cerrarModal();
+  };
+
+  const abrirAjuste = (item, tipo) => {
+    setAjusteItem(item);
+    setAjusteTipo(tipo);
+    setAjusteCantidad(1);
+    setAjusteMotivo('');
+  };
+
+  const handleConfirmarAjuste = (e) => {
+    e.preventDefault();
+    if (!ajusteItem || !onAjustarExistencias) return;
+    const qty = Math.max(0, Number(ajusteCantidad) || 0);
+    if (qty <= 0) return;
+    onAjustarExistencias(ajusteItem.id, ajusteTipo, qty, ajusteMotivo.trim());
+    setAjusteItem(null);
   };
 
   return (
@@ -187,7 +207,27 @@ export default function InsumosTab({ insumos, onSaveInsumo, onDeleteInsumo, canW
                       <td>{item.minimo} {item.unidad}</td>
                       <td>{formatCurrencyCOP(item.costoUnitario)}</td>
                       <td className="fw-semibold">{formatCurrencyCOP(valor)}</td>
-                      <td className="text-end pe-3">
+                      <td className="text-end pe-3 text-nowrap">
+                        {canWrite && onAjustarExistencias && (
+                          <>
+                            <button
+                              type="button"
+                              className="btn btn-sm btn-outline-success border-0 me-1"
+                              onClick={() => abrirAjuste(item, 'entrada')}
+                              title="Sumar / Ingresar existencias"
+                            >
+                              <i className="bi bi-plus-circle"></i>
+                            </button>
+                            <button
+                              type="button"
+                              className="btn btn-sm btn-outline-warning border-0 me-1"
+                              onClick={() => abrirAjuste(item, 'salida')}
+                              title="Descontar / Registrar gasto"
+                            >
+                              <i className="bi bi-dash-circle"></i>
+                            </button>
+                          </>
+                        )}
                         <button
                           type="button"
                           className="btn btn-sm btn-outline-secondary border-0 me-1"
@@ -215,6 +255,65 @@ export default function InsumosTab({ insumos, onSaveInsumo, onDeleteInsumo, canW
           </table>
         </div>
       </div>
+
+      {/* Modal Ajuste Rápido de Existencias (Entrada / Salida) */}
+      {ajusteItem && (
+        <div className="modal fade show d-block" tabIndex="-1" style={{ backgroundColor: 'rgba(0,0,0,0.55)', backdropFilter: 'blur(3px)' }}>
+          <div className="modal-dialog modal-sm modal-dialog-centered">
+            <div className="modal-content border-0 shadow-lg" style={{ borderRadius: '16px' }}>
+              <div className="modal-header border-bottom">
+                <h6 className="modal-title font-heading fw-bold mb-0">
+                  {ajusteTipo === 'entrada' ? 'Ingresar existencias' : 'Descontar / Consumo'}
+                </h6>
+                <button type="button" className="btn-close" onClick={() => setAjusteItem(null)}></button>
+              </div>
+              <form onSubmit={handleConfirmarAjuste}>
+                <div className="modal-body p-3">
+                  <div className="fw-semibold small mb-1">{ajusteItem.nombre}</div>
+                  <div className="text-muted mb-3" style={{ fontSize: '12px' }}>
+                    Existencia actual: <strong>{ajusteItem.existencias} {ajusteItem.unidad}</strong>
+                  </div>
+                  <div className="mb-2">
+                    <label className="form-label small fw-semibold mb-1">
+                      Cantidad ({ajusteItem.unidad})
+                    </label>
+                    <input
+                      type="number"
+                      min="0.01"
+                      step="any"
+                      className="form-control form-control-sm"
+                      value={ajusteCantidad}
+                      onChange={(e) => setAjusteCantidad(e.target.value)}
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label className="form-label small fw-semibold mb-1">Motivo / Nota</label>
+                    <input
+                      type="text"
+                      className="form-control form-control-sm"
+                      placeholder={ajusteTipo === 'entrada' ? 'Ej: Compra / Reposición' : 'Ej: Consumo en producción'}
+                      value={ajusteMotivo}
+                      onChange={(e) => setAjusteMotivo(e.target.value)}
+                    />
+                  </div>
+                </div>
+                <div className="modal-footer border-top py-2">
+                  <button type="button" className="btn btn-outline-secondary btn-sm" onClick={() => setAjusteItem(null)}>
+                    Cancelar
+                  </button>
+                  <button
+                    type="submit"
+                    className={`btn btn-sm px-3 ${ajusteTipo === 'entrada' ? 'btn-success' : 'btn-warning text-dark fw-semibold'}`}
+                  >
+                    {ajusteTipo === 'entrada' ? 'Sumar' : 'Descontar'}
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Modal Nuevo / Editar Insumo */}
       {mostrarModal && (
