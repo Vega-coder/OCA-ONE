@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import LogisticaModal from './LogisticaModal';
 import {
   PEDIDO_ETAPAS,
   EMPTY_PEDIDO_FORM,
@@ -282,18 +283,38 @@ export default function PedidosFlowTab({ pedidos, onSavePedido, onDeletePedido, 
       </div>
 
       {/* Modal Nuevo / Editar Pedido */}
-      {mostrarModal && (
-        <div className="modal fade show d-block" tabIndex="-1" style={{ backgroundColor: 'rgba(0,0,0,0.55)', backdropFilter: 'blur(3px)' }}>
-          <div className="modal-dialog modal-lg modal-dialog-scrollable modal-dialog-centered">
-            <div className="modal-content border-0 shadow-lg" style={{ borderRadius: '16px' }}>
-              <div className="modal-header border-bottom">
-                <h5 className="modal-title font-heading fw-bold">
-                  {form.id ? `Editar pedido — ${form.cliente}` : 'Nuevo pedido'}
-                </h5>
-                <button type="button" className="btn-close" onClick={cerrarModal}></button>
-              </div>
-              <form onSubmit={handleGuardar}>
-                <div className="modal-body p-4" style={{ maxHeight: '72vh', overflowY: 'auto' }}>
+      <LogisticaModal
+        show={mostrarModal}
+        title={form.id ? `Editar pedido — ${form.cliente}` : 'Nuevo pedido'}
+        size="lg"
+        onClose={cerrarModal}
+        onSubmit={handleGuardar}
+        footer={
+          <div className="d-flex flex-wrap justify-content-between gap-2 w-100">
+            <div>
+              {canWrite && siguienteEtapa && (
+                <button
+                  type="button"
+                  className="btn btn-outline-primary btn-sm"
+                  onClick={avanzarEtapa}
+                >
+                  Avanzar a {siguienteEtapa.title}
+                </button>
+              )}
+            </div>
+            <div className="d-flex gap-2">
+              <button type="button" className="btn btn-outline-secondary btn-sm" onClick={cerrarModal}>
+                {canWrite ? 'Cancelar' : 'Cerrar'}
+              </button>
+              {canWrite && (
+                <button type="submit" className="btn btn-primary btn-sm px-3">
+                  {form.id ? 'Guardar cambios' : 'Crear pedido'}
+                </button>
+              )}
+            </div>
+          </div>
+        }
+      >
                   {errorValidacion && (
                     <div className="alert alert-danger py-2 px-3 small mb-3">
                       <i className="bi bi-exclamation-circle me-1"></i> {errorValidacion}
@@ -680,36 +701,7 @@ export default function PedidosFlowTab({ pedidos, onSavePedido, onDeletePedido, 
                       />
                     </div>
                   </div>
-                </div>
-
-                <div className="modal-footer border-top d-flex flex-wrap justify-content-between gap-2">
-                  <div>
-                    {canWrite && siguienteEtapa && (
-                      <button
-                        type="button"
-                        className="btn btn-outline-primary btn-sm"
-                        onClick={avanzarEtapa}
-                      >
-                        Avanzar a {siguienteEtapa.title}
-                      </button>
-                    )}
-                  </div>
-                  <div className="d-flex gap-2">
-                    <button type="button" className="btn btn-outline-secondary btn-sm" onClick={cerrarModal}>
-                      {canWrite ? 'Cancelar' : 'Cerrar'}
-                    </button>
-                    {canWrite && (
-                      <button type="submit" className="btn btn-primary btn-sm px-3">
-                        {form.id ? 'Guardar cambios' : 'Crear pedido'}
-                      </button>
-                    )}
-                  </div>
-                </div>
-              </form>
-            </div>
-          </div>
-        </div>
-      )}
+      </LogisticaModal>
     </div>
   );
 }

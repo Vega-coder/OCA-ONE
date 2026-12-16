@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import LogisticaModal from './LogisticaModal';
 import {
   REGISTRO_TIPOS,
   REGISTRO_ESTADOS,
@@ -189,18 +190,24 @@ export default function RegistrosLogisticaTab({ registros, onSaveRegistro, onDel
       </div>
 
       {/* Modal Nuevo / Editar Registro */}
-      {mostrarModal && (
-        <div className="modal fade show d-block" tabIndex="-1" style={{ backgroundColor: 'rgba(0,0,0,0.55)', backdropFilter: 'blur(3px)' }}>
-          <div className="modal-dialog modal-dialog-centered">
-            <div className="modal-content border-0 shadow-lg" style={{ borderRadius: '16px' }}>
-              <div className="modal-header border-bottom">
-                <h5 className="modal-title font-heading fw-bold">
-                  {form.id ? 'Editar registro logístico' : 'Nuevo registro logístico'}
-                </h5>
-                <button type="button" className="btn-close" onClick={cerrarModal}></button>
-              </div>
-              <form onSubmit={handleGuardar}>
-                <div className="modal-body p-4">
+      <LogisticaModal
+        show={mostrarModal}
+        title={form.id ? 'Editar registro logístico' : 'Nuevo registro logístico'}
+        onClose={cerrarModal}
+        onSubmit={handleGuardar}
+        footer={
+          <>
+            <button type="button" className="btn btn-outline-secondary btn-sm" onClick={cerrarModal}>
+              {canWrite ? 'Cancelar' : 'Cerrar'}
+            </button>
+            {canWrite && (
+              <button type="submit" className="btn btn-primary btn-sm px-3">
+                Guardar
+              </button>
+            )}
+          </>
+        }
+      >
                   {errorValidacion && (
                     <div className="alert alert-danger py-2 px-3 small mb-3">
                       <i className="bi bi-exclamation-circle me-1"></i> {errorValidacion}
@@ -328,22 +335,7 @@ export default function RegistrosLogisticaTab({ registros, onSaveRegistro, onDel
                       />
                     </div>
                   </div>
-                </div>
-                <div className="modal-footer border-top">
-                  <button type="button" className="btn btn-outline-secondary btn-sm" onClick={cerrarModal}>
-                    {canWrite ? 'Cancelar' : 'Cerrar'}
-                  </button>
-                  {canWrite && (
-                    <button type="submit" className="btn btn-primary btn-sm px-3">
-                      Guardar
-                    </button>
-                  )}
-                </div>
-              </form>
-            </div>
-          </div>
-        </div>
-      )}
+      </LogisticaModal>
     </div>
   );
 }
