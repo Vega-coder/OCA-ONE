@@ -146,7 +146,7 @@ function Trazabilidad() {
             <div className="bg-light bg-opacity-25 rounded-3 p-3 border">
               <h6 className="fw-semibold mb-2 text-dark small"><i className="bi bi-shield-check text-success me-1"></i>Trazabilidad a un clic (HACCP)</h6>
               <p className="text-muted mb-0" style={{ fontSize: '12px' }}>
-                OCA ONE unifica las planillas de recepción, planillas de pasteurización, registros de envasado e informes de despacho en un único hilo lógico digital.
+                Food Compact Colombia unifica las planillas de recepción, planillas de pasteurización, registros de envasado e informes de despacho en un único hilo lógico digital.
               </p>
             </div>
           </div>

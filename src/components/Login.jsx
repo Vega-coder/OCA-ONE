@@ -68,7 +68,7 @@ export default function Login({ onLogin, usuariosDemo = [] }) {
             <div className="d-inline-flex align-items-center justify-content-center bg-success bg-gradient rounded-circle mb-3 shadow" style={{ width: '64px', height: '64px', fontSize: '30px' }}>
               <i className="bi bi-shield-check text-white"></i>
             </div>
-            <h2 className="font-heading fw-bold tracking-tight text-white mb-1">OCA ONE</h2>
+            <h2 className="font-heading fw-bold tracking-tight text-white mb-1">Food Compact Colombia</h2>
             <p className="text-secondary small mb-0">Plataforma SaaS de Control de Calidad e Inocuidad</p>
           </div>
 
@@ -164,7 +164,7 @@ export default function Login({ onLogin, usuariosDemo = [] }) {
         </div>
 
         <div className="card-footer border-0 bg-transparent text-center text-secondary small pb-4" style={{ fontSize: '11.5px' }}>
-          Seguridad Alimentaria e Inocuidad HACCP / ISO 22000 &copy; 2026 OCA ONE
+          Seguridad Alimentaria e Inocuidad HACCP / ISO 22000 &copy; 2026 Food Compact Colombia
         </div>
       </div>
     </div>

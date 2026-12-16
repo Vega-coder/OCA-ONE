@@ -102,17 +102,17 @@ function App() {
       >
         {/* Brand Header con Botón para Ocultar */}
         <div className="d-flex align-items-center justify-content-between mb-3 mb-md-0 me-md-auto text-white text-decoration-none px-2 py-2 w-100">
-          <div className="d-flex align-items-center">
-            <div className="icon-badge icon-badge-teal me-2" style={{ width: '36px', height: '36px', fontSize: '18px' }}>
+          <div className="d-flex align-items-center min-w-0">
+            <div className="icon-badge icon-badge-teal me-2 flex-shrink-0" style={{ width: '36px', height: '36px', fontSize: '18px' }}>
               <i className="bi bi-shield-check"></i>
             </div>
-            <div>
-              <span className="fs-4 font-heading fw-bold tracking-tight text-white d-block" style={{ lineHeight: '1.1' }}>OCA ONE</span>
-              <small className="text-secondary" style={{ fontSize: '10.5px' }}>Plataforma SaaS de Inocuidad</small>
+            <div className="min-w-0">
+              <span className="font-heading fw-bold tracking-tight text-white d-block" style={{ fontSize: '15.5px', lineHeight: '1.15' }}>Food Compact Colombia</span>
+              <small className="text-secondary d-block" style={{ fontSize: '10.5px', lineHeight: '1.2' }}>Plataforma de calidad e inocuidad</small>
             </div>
           </div>
           <button 
-            className="btn btn-sm btn-outline-secondary text-white p-1 ms-2 border-0 d-flex align-items-center justify-content-center" 
+            className="btn btn-sm btn-outline-secondary text-white p-1 ms-2 border-0 d-flex align-items-center justify-content-center flex-shrink-0" 
             onClick={() => setIsSidebarCollapsed(true)}
             title="Ocultar menú lateral (Modo Pantalla Completa)"
             style={{ width: '32px', height: '32px', borderRadius: '8px' }}
@@ -999,7 +999,7 @@ function App() {
         {/* Footer */}
         <footer className="footer mt-auto py-3 border-top bg-body-tertiary">
           <div className="container-fluid px-4 d-flex justify-content-between align-items-center text-muted small">
-            <span>&copy; 2026 OCA ONE. Clean Architecture Engine - {activeTenant.nombre}.</span>
+            <span>&copy; 2026 Food Compact Colombia. Clean Architecture Engine - {activeTenant.nombre}.</span>
             <span>Seguridad Alimentaria: HACCP / ISO 22000 / BRCGS / IFS</span>
           </div>
         </footer>
